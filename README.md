@@ -1,7 +1,7 @@
 # NER Corpus x AionUi Team
 
 สกัด Named Entity ไทย–จีนจากบทความสองภาษาลง Obsidian vault (`TH_ZN_Corpus/`) โดยให้ **AionUi Team "NER Corpus"** (Leader + Specialist ต่อ entity type เป็น CLI agent) คุม Stage 1 แทน CrewAI
-โฟลเดอร์นี้แยกขาด: มี gateway และ session ของตัวเอง ไม่ใช้ไฟล์ของโปรเจกต์อื่น (ที่มา: `docs/ner-corpus-migration/HANDOFF.md`)
+โฟลเดอร์นี้แยกขาด: มี gateway และ session ของตัวเอง ไม่ใช้ไฟล์ของโปรเจกต์อื่น
 
 ```
 ner_corpus_aionui/
@@ -17,7 +17,6 @@ ner_corpus_aionui/
 ├── skills/                # ner-corpus-conductor + entity-<type> x11
 ├── output/                # ผล inference Stage 1 ต่อไฟล์ (json) ไว้ validate ภายหลัง ไม่ขึ้น git
 ├── TH_ZN_Corpus/          # vault (สำเนาสำหรับทดสอบ)
-├── tests/                 # unittest (ไม่เรียก AionUi จริง ไม่แตะ vault จริง)
 ├── requirements.txt · .env.example · .gitignore
 └── session_state.json     # สร้างตอน pair (ไม่ขึ้น git)
 ```
@@ -29,6 +28,8 @@ ner_corpus_aionui/
 3. นักภาษาศาสตร์ยืนยันผ่านหน้าเว็บ -> `POST /confirm` -> Stage 2 เขียน entity + index/overview/summary/log (ไม่ใช้ LLM)
 
 ## ติดตั้งและรัน
+
+ขั้นตอนละเอียด รวมถึงวิธีเอา session และ token: [docs/setup.md](docs/setup.md)
 
 ```powershell
 python -m venv venv
@@ -46,14 +47,8 @@ python -m uvicorn main:app --app-dir backend --port 8888
 ## ตั้ง Team ใน AionUi (ทำในหน้า AionUi)
 
 - Leader ติด skill `ner-corpus-conductor` · สมาชิก 11 คนติด `entity-<type>` ของตัวเอง
-- ทุกคนผูก MCP server `ner-vault`: `python backend/vault_mcp.py` (ตั้ง `VAULT_ROOT` ถ้าไม่ใช้ `TH_ZN_Corpus/` ในโฟลเดอร์นี้)
+- ทุกคนผูก MCP server `ner-vault`: `backend/vault_mcp.py` รันด้วย `venv\Scripts\python.exe` แบบ path เต็ม (ตั้ง `VAULT_ROOT` ถ้าไม่ใช้ `TH_ZN_Corpus/` ในโฟลเดอร์นี้)
 - Leader ต้องตอบ **raw JSON array อย่างเดียว** ไม่มี markdown fence
-
-## ทดสอบ
-
-```powershell
-python -m unittest tests.test_aionui_orchestration -v
-```
 
 ## ข้อควรระวัง
 
