@@ -1,0 +1,30 @@
+# ค่าลับ: เทียบเท่ารหัสผ่านของ AionUi / Langfuse
+.env
+.env.*
+!.env.example
+session_state.json
+session_state.json.*
+*.bak.json
+
+# ผลลัพธ์และข้อมูลในเครื่อง
+JSON_OUTPUT/
+output/*
+!output/.gitkeep
+logs/
+TH_ZN_Corpus/.obsidian/workspace.json
+
+# เอกสารส่วนตัว/รายงาน ไม่ขึ้น repo
+docs/exhibition/
+docs/monthly_update/
+docs/weekly_update/
+docs/template/
+docs/presentation/
+
+# Python / ระบบ
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*Zone.Identifier
+.DS_Store
+Thumbs.db

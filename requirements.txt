@@ -1,0 +1,19 @@
+# ติดตั้ง: python -m venv venv ; venv\Scripts\activate ; pip install -r requirements.txt
+
+# backend (FastAPI)
+fastapi
+uvicorn
+pydantic
+python-multipart   # รับไฟล์อัปโหลด
+python-dotenv
+pypdf              # อ่าน .pdf
+python-docx        # อ่าน .docx
+charset-normalizer # ตรวจ encoding ไฟล์ .txt ไทย
+
+# เรียก AionUi (aion/gateway.py, aion/mcp_server.py) และ MCP ner-vault (backend/vault_mcp.py)
+httpx
+websockets
+mcp[cli]>=1.9
+
+# ไม่บังคับ: trace ไป Langfuse (ตั้ง LANGFUSE_* ใน .env)
+langfuse
