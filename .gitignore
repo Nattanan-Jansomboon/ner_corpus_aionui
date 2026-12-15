@@ -28,3 +28,5 @@ __pycache__/
 *Zone.Identifier
 .DS_Store
 Thumbs.db
+docs/img/
+docs/manual_img/
